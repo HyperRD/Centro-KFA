@@ -1,0 +1,83 @@
+.container {
+  max-width: 20rem;
+  height: auto;
+  margin: 0 auto;
+  padding:7rem;
+  box-shadow: 0 0 1em #00000022;
+  border-radius: 1em;
+  background-color: #A9B8C6;
+  margin-top: 1%;
+}
+.passwordContainer {
+    position: relative;
+  }
+  
+  .showPasswordButton {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+/* cambios actuales */
+.logo{
+  width: auto;
+  height: auto;
+}
+
+.form{
+    margin: 20px 0 0 0;
+    display: flex;
+    flex-direction: column;
+    gap:0.5rem;
+}
+.input{
+    padding: 0.5rem;
+    border-radius: 0.2rem;
+    font-size: 1rem;
+    font-style: italic;
+    border: 1px solid #00000022;
+    margin: 15px 0 0 0;
+}
+.input:focus{
+    outline: none;
+}
+
+.input::placeholder{
+    font-style: italic;
+    font-size: 0.8rem;
+    color: #aa9d89;
+}
+
+.button{
+    padding: 0.5rem;
+    border-radius: 0.2rem;
+    font-size: 1rem;
+    font-style: italic;
+    border: 1px solid #00000022;
+    margin: 15px 0 0 0;
+    background-color: #003da6;
+    color: white;
+    cursor: pointer;
+}
+
+@media screen and (max-width: 576px){
+    .container {
+        max-width:90%;
+        height: auto;
+        margin: 0 auto;
+        padding:2rem;
+        box-shadow: 0 0 1em #00000022;
+        border-radius: 1em;
+      }
+      .logo{
+        width: 100px;
+        height: 80px;
+      }
+    
+}
