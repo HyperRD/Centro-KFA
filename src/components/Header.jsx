@@ -7,7 +7,7 @@ const Header = () => {
   const handleLogout = () => {
     // Aquí deberías implementar la lógica para cerrar sesión
     localStorage.removeItem("authToken");  // Ejemplo, eliminando el token del localStorage
-    window.location.href ="https://centrokfa.com/blog/";  // Recarga la página para reflejar el cambio de estado
+    window.location.href ="/";  // Recarga la página para reflejar el cambio de estado
   };
 
   return (
@@ -17,9 +17,9 @@ const Header = () => {
           <img
             src={Logo}
             alt="Teamelizabeth logo"
-            width={90}
-            height={75}
-            title="Teamelizabeth"
+            width={100}
+            height={'auto'}
+            title="Centro-KFA"
             loading="lazy"
             className={styles.logo}
           />

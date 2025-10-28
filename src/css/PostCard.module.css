@@ -1,35 +1,29 @@
 .card {
   max-width: 380px;
-  width: 90%; /* Se adapta a pantallas más pequeñas */
-  margin: 10px auto; /* Centrar tarjetas */
+  width: 90%;
+  margin: 10px auto;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  background-color: #fff;
-  border-radius: 0.3rem;
+  background-color: #A9B8C6;
+  border-radius: 25px;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  padding: 5%;
 }
 
-.body {
-  padding: 0.5rem;
-}
-
+/* Imagen destacada */
 .image {
   width: 100%;
   height: auto;
-  border-top-left-radius: 0.3rem;
-  border-top-right-radius: 0.3rem;
+  border-radius: 25px;
   filter: brightness(0.9);
-  cursor: pointer;
-  object-fit: cover; /* Mantiene proporciones sin distorsión */
-  transition: all 0.3s ease-in-out; /* Suaviza cualquier cambio */
+  object-fit: cover;
+  transition: all 0.3s ease-in-out;
 }
 
-.image:hover {
-  filter: brightness(1);
-  transform: scale(1.05); /* Un poco menos de escala para que no se vea exagerado */
-}
 
+
+/* Título */
 .title {
   font-size: 1.2em;
   font-weight: 700;
@@ -37,76 +31,142 @@
   text-align: justify;
   margin: 0.5rem 0;
   text-transform: capitalize;
+  color: #201B4F;
 }
 
+/* Extracto */
 .excerpt {
   font-size: 0.9rem;
-  color: #666;
+  color: #34314d;
   text-align: justify;
   font-style: italic;
 }
 
-.actions {
+/* Categorías */
+.categories {
   display: flex;
-  width: 100%;
-  justify-content: center; /* Mejor distribución en pantallas pequeñas */
-  align-items: center;
-
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 6px;
 }
 
-.editButton, .deleteButton {
-  padding: 8px 20px;
-  margin: 5px;
-  cursor: pointer;
-  font-size: 0.8rem;
+.categoryBadge {
+  background-color: #201B4F;
+  color: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+}
+
+/* Fecha */
+.date {
+  text-align: center;
+  color: #d1d5db;
+  font-size: 0.85rem;
+  margin: 10px 0;
+}
+
+/* 🔹 Contenedor de botones */
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* 🔹 Botones iguales (50% del espacio cada uno) */
+.editButton,
+.deleteButton {
+  flex: 1; /* cada botón ocupa el mismo ancho */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 0;
   border: none;
-  border-radius: 5px;
-  flex: 1; /* Hace que los botones se ajusten mejor en móviles */
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: white;
+  transition: all 0.2s ease-in-out;
   text-align: center;
 }
 
 .editButton {
-  background-color: #003da5;
-  color: white;
+  background-color: #e7b325;
 }
 
 .deleteButton {
   background-color: #dc1c2c;
-  color: white;
 }
 
-/* ✅ Estilos RESPONSIVE */
+/* Íconos */
+.icon {
+  width: 18px;
+  height: 18px;
+}
 
-/* Para tablets (pantallas medianas) */
+/* Hover suave */
+.editButton:hover,
+.deleteButton:hover {
+  transform: scale(1.03);
+  filter: brightness(1.1);
+}
+
+/* ✅ Responsive */
+
+/* Tablets */
 @media (max-width: 768px) {
   .card {
-      max-width: 95%;
+    max-width: 95%;
   }
+
   .title {
-      font-size: 1rem;
+    font-size: 1rem;
+    color: white;
   }
+
   .excerpt {
-      font-size: 0.85rem;
+    font-size: 0.85rem;
   }
-  .editButton, .deleteButton {
-      padding: 8px 15px;
-      font-size: 0.75rem;
+
+  .editButton,
+  .deleteButton {
+    font-size: 0.75rem;
+    padding: 8px 0;
+  }
+
+  .icon {
+    width: 16px;
+    height: 16px;
   }
 }
 
-/* Para móviles pequeños */
+/* Móviles */
 @media (max-width: 480px) {
   .card {
-      max-width: 60%;
+    max-width: 100%;
   }
+
   .title {
-      font-size: 0.9rem;
+    font-size: 0.9rem;
+    color: white;
   }
+
   .excerpt {
-      font-size: 0.8rem;
+    font-size: 0.8rem;
   }
-  .editButton, .deleteButton {
-      padding: 6px 12px;
-      font-size: 0.7rem;
+
+  .editButton,
+  .deleteButton {
+    font-size: 0.7rem;
+    padding: 7px 0;
+  }
+
+  .icon {
+    width: 14px;
+    height: 14px;
   }
 }

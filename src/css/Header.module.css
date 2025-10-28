@@ -30,12 +30,12 @@
     cursor: pointer;
     font-weight: 600;
     border: none;
+    border-radius: 25px;
 }
 
-.logoutButton:hover {
-    background-color: #dc1c2d;
-    color: white;
-    animation: none;
+.logoutButton:hover {  
+    transform: scale(1.03);
+    filter: brightness(1.1);
 }
 
 .header {

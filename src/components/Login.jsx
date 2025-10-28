@@ -1,12 +1,11 @@
 import React, { useState } from "react";
 import axios from "axios";
-import Logo from "../assets/Logo.png";
-import Style from "../css/Login.module.css";
 import { useNavigate } from "react-router-dom";
-// import { HiOutlineMail, HiOutlineLockClosed } from "react-icons/hi" fdhgfhfh;
+import Style from "../css/Login.module.css";
+import Logo from "../assets/Logo.png";
 
 function Login() {
-  const ApiUrl ='https://centrokfa.com/?rest_route=/simple-jwt-login/v1/auth';
+  const ApiUrl = "https://centrokfa.com/?rest_route=/simple-jwt-login/v1/auth";
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -14,102 +13,76 @@ function Login() {
     password: "",
     AUTH_KEY: "centrokfakey",
   });
-
-  const [errors, setErrors] = useState({
-    email: "",
-    password: "",
-  });
+  const [errorMsg, setErrorMsg] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const validateForm = () => {
-    let isValid = true;
-    const newErrors = { email: "", password: "" };
-
-    if (!formData.email) {
-      newErrors.email = "Por favor ingresa un correo electrónico.";
-      isValid = false;
-    }
-
-    if (!formData.password) {
-      newErrors.password = "Por favor ingresa una contraseña.";
-      isValid = false;
-    }
-
-    setErrors(newErrors);
-    return isValid;
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+    setErrorMsg("");
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
+    setErrorMsg("");
     setLoading(true);
 
     try {
-      const response = await axios.post(`${ApiUrl}`, formData);
-      const token = response.data.data.jwt;
-
+      const res = await axios.post(ApiUrl, formData);
+      const token = res.data?.data?.jwt;
+      if (!token) throw new Error("Token no recibido");
       localStorage.setItem("authToken", token);
       navigate("/");
-    } catch (error) {
-      console.error("Error al iniciar sesión:", error);
-      setErrors({
-        email: "Las credenciales ingresadas son incorrectas.",
-        password: "Las credenciales ingresadas son incorrectas.",
-      });
+    } catch (err) {
+      setErrorMsg("Correo o contraseña incorrectos.");
+      console.error(err);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className={Style.container}>
-      <div className="inner-container">
-       
-        <img className={Style.logo} src={Logo} alt="Logo del remax"  />
+    <div className={Style.loginContainer}>
+      <div className={Style.card}>
+        <img src={Logo} alt="Logo" className={Style.logo} />
+        <h2 className={Style.title}>¡Bienvenido de nuevo!</h2>
+        <p className={Style.subtitle}>Accede con tus credenciales para continuar.</p>
+
         <form onSubmit={handleSubmit} className={Style.form}>
-              <input
-                type="email"
-                id="email-address"
-                name="email"
-                required
-                className={Style.input}
-                placeholder="Correo electrónico"
-                value={formData.email}
-                onChange={handleChange}
-              />
-          
-              <input
-                type="password"
-                id="password"
-                name="password"
-                required
-                className={Style.input}
-                
-                placeholder="************"
-                value={formData.password}
-                onChange={handleChange}
-              />   
-         
-            <button type="submit" className={Style.button}>
-              Iniciar sesión
-            </button>
-            <div className="flex justify-center">
-              {loading && (
-                <div className="loading-overlay">
-                  <div className="loading-spinner"></div>
-                </div>
-              )}
-            </div>
-          
+          <input
+            type="email"
+            name="email"
+            placeholder="Correo electrónico"
+            value={formData.email}
+            onChange={handleChange}
+            required
+            className={Style.input}
+          />
+          <input
+            type="password"
+            name="password"
+            placeholder="Contraseña"
+            value={formData.password}
+            onChange={handleChange}
+            required
+            className={Style.input}
+          />
+
+          {errorMsg && <p className={Style.error}>{errorMsg}</p>}
+
+          <button
+            type="submit"
+            className={`${Style.button} ${loading ? Style.loading : ""}`}
+            disabled={loading}
+          >
+            {loading ? "Entrando..." : "Iniciar sesión"}
+          </button>
         </form>
+
+        <div className={Style.footer}>
+          <a href="#" className={Style.link}>
+            ¿Olvidaste tu contraseña?
+          </a>
+        </div>
       </div>
     </div>
   );
