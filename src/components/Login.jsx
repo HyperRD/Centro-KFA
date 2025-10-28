@@ -77,12 +77,6 @@ function Login() {
             {loading ? "Entrando..." : "Iniciar sesión"}
           </button>
         </form>
-
-        <div className={Style.footer}>
-          <a href="#" className={Style.link}>
-            ¿Olvidaste tu contraseña?
-          </a>
-        </div>
       </div>
     </div>
   );
